@@ -1,0 +1,226 @@
+/* AlphaPulse —— Bloomberg 单色派
+ * 设计 Token 见 docs/UI改造计划.md 第一节，禁止扩张色板。
+ * 规则：
+ *   - 无渐变背景、无 box-shadow glow（杀招内特例除外）
+ *   - 涨跌仅靠 ▲▼ 符号 + 暖白/暗灰，不用绿红
+ *   - 单 accent #D9A86C 作为视觉缝线
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Token 层 ────────────────────────────────────────────── */
+:root {
+  /* 表面 */
+  --bg:        #0A0B0D;   /* 主背景（近黑，非纯黑） */
+  --bg-2:      #111317;   /* 次背景（行 hover / 表头底） */
+  --rule:      #1F2024;   /* 分隔线、表格边框 */
+
+  /* 文字 */
+  --ink:       #E8E6E1;   /* 主文字（暖白） */
+  --ink-2:     #8A8780;   /* 次文字（标签/说明） */
+  --ink-3:     #5A5854;   /* 三级文字（时间戳） */
+
+  /* Accent（唯一） */
+  --accent:    #D9A86C;   /* 暖琥珀（关键数字 / accent line / active） */
+  --accent-d:  #8A6A42;   /* 暗琥珀（hover trail） */
+
+  /* 涨跌（不用绿红） */
+  --up:        #E8E6E1;   /* 涨 = 暖白 + ▲ */
+  --down:      #6B6862;   /* 跌 = 暗灰 + ▼ */
+  --flat:      #8A8780;   /* 平 = 中灰 + — */
+
+  /* Hero 专属冷色 */
+  --hero-cool: #3B6EA8;   /* 仅粒子云使用，不外泄 */
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    min-height: 100vh;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  /* 数字默认走 mono —— 表格、KPI、股价都受益 */
+  .tabular,
+  td.num,
+  th.num {
+    font-variant-numeric: tabular-nums;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* 极细 scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ink-3); }
+}
+
+/* ── Component 层（极少，仅复用语义） ────────────────────── */
+@layer components {
+  /* 唯一的"卡片"语义 —— 不是背景方块，只是一条上边线 + padding */
+  .panel {
+    border-top: 1px solid var(--rule);
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  /* 标签 chip（搜索建议 / 板块 tag） */
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono uppercase tracking-wider;
+    color: var(--ink-2);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+
+  /* Ghost 按钮 —— 唯一允许的按钮形态 */
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium uppercase tracking-wider transition-colors;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Accent 按钮 —— 全站最多出现 1 个 */
+  .btn-accent {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium uppercase tracking-wider transition-colors;
+    color: var(--bg);
+    background: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .btn-accent:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  /* Bloomberg 风表格 */
+  .grid-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .grid-table th {
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--rule);
+  }
+  .grid-table td {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+  .grid-table tbody tr:hover {
+    background: var(--bg-2);
+  }
+
+  /* 一根 accent 横线 —— 节标题下方专用 */
+  .rule-accent {
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+}
+
+/* ── Utility 层（仅工具，不带装饰） ──────────────────────── */
+@layer utilities {
+  /* 章节大标题 —— display 字体 + 紧字距 */
+  .heading-section {
+    font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  /* KPI 大数 */
+  .kpi-num {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* KPI 大数（accent 强调） */
+  .kpi-num-accent {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 上标小标签 */
+  .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-2);
+  }
+
+  /* ── Text shimmer（仅 Hero 标题使用） ───────────────────
+   * 规矩：流光只此一处，全站不复用；颜色用暖白系而非纯白，
+   *      峰值带一抹 accent 琥珀，作为视觉缝线的一次回响。
+   */
+  .text-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--ink-3) 0%,
+      var(--ink-3) 35%,
+      var(--ink) 46%,
+      var(--accent) 50%,
+      var(--ink) 54%,
+      var(--ink-3) 65%,
+      var(--ink-3) 100%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: shimmer 9s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: 100% 0; }
+    100% { background-position: -150% 0; }
+  }
+}

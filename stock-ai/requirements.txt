@@ -1,0 +1,14 @@
+﻿fastapi
+uvicorn
+pymysql
+jinja2
+pandas
+numpy
+akshare
+tushare
+scikit-learn
+torch
+transformers
+matplotlib
+requests
+openai

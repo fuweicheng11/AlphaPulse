@@ -1,0 +1,19 @@
+## 回答你的两个问题
+
+### 1. 启动前端
+
+在你的终端中运行：
+```
+cd c:\Users\ZhangZF\1\alphapulse
+npm run dev
+```
+
+### 2. 识图能力
+
+**可以识图。** 我有以下能力：
+- **read_media_file** - 读取本地图片文件（返回 base64 编码，可分析内容）
+- **takeScreenshot** - 截取浏览器当前页面（如果 Browser Tools MCP 已连接）
+- **getSelectedElement** - 获取浏览器选中的 DOM 元素
+- **read_image** - 读取并分析图片内容
+
+你可以让我截图验证 UI、读取图片分析、修改代码后确认效果。

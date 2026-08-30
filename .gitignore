@@ -1,0 +1,54 @@
+# ============ Python ============
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.log
+
+# ============ IDE ============
+.idea/
+.vscode/
+*.swp
+
+# ============ 大数据文件（不纳入版本库）============
+# 原始/清洗/特征数据
+*.csv
+*.parquet
+*.tar
+*.zip
+
+# 模型权重与序列化训练产物
+*.pth
+*.pt
+*.pkl
+*.h5
+*.keras
+
+# 数据库备份（含真实数据）
+stock-ai/backups/
+
+# 前端视频素材（体积大）
+alphapulse/public/hero.mp4
+
+# ============ Secrets ============
+.env
+.env.local
+*.key
+*.pem
+
+# ============ OS ============
+.DS_Store
+Thumbs.db
+
+# ============ Node / 前端构建产物 ============
+node_modules/
+dist/
+*.tsbuildinfo
+alphapulse/dist/
+alphapulse/preview/
+alphapulse/_cleanup/
+static/assets/
+
+# ============ 临时状态 ============
+scripts/port_status.json
