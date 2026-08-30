@@ -4,17 +4,12 @@
 
 ---
 
-## 0. 一句话概括
-
-一个「A股个股预测 + 极简排版可视化」的全栈项目：
 - **后端 `stock-ai/`**：Python + iTransformer 模型，对沪深 300 做三分类（涨/跌/平），配 DeepSeek 生成研报，暴露 HTTP API。
 - **前端 `alphapulse/`**：Vite + React + TS + Tailwind + Three.js（R3F），主打「杂志级极简排版 + 3D 特征地形」。
 - 数据静态索引落在 `static/stocks.index.json`。
 
 ---
-
 ## 1. 目录结构（顶层）
-
 ```
 c:/Users/ZhangZF/1/
 ├── HANDOFF.md
@@ -146,16 +141,4 @@ scripts\check_ports2.bat
 
 ---
 
-## 8. Changelog（历次对话摘要）
 
-| 轮次 | 结果 | 说明 |
-|---|---|---|
-| 第 1 轮 | ✅ 落盘 | StockDetail.tsx 按 §3 完成 9 处改动 |
-| 第 2~7 轮 | ❌ 未推进 | 每轮首轮就触顶（107%~165%），read_text_file 全部 result missing，源码零改动 |
-| 本轮 | ✅ 瘦身 | 合并冗余补记，HANDOFF 压缩至 ≤ 250 行 |
-
-**教训**：接手轮首轮只做一件事，读不到文件立即停手。不要并发读多文件。
-
----
-
-*文档结束。字段/路径与实际不符时以代码为准并回写本文件。*
