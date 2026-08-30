@@ -250,12 +250,7 @@ python report.py --limit 10     # 只生成前 10 只
 
 ---
 
-## ⚠️ 注意事项
 
-1. **敏感信息**：所有密钥 / 密码一律放 `.env`（已被 git 忽略），严禁硬编码提交。
-2. **前端编码**：前端文件必须为 UTF-8 无 BOM，禁止使用 PowerShell `Out-File -Encoding UTF8`（会加 BOM）。
-3. **涨红跌绿**：中国配色习惯，`text-up` 为红、`text-down` 为绿，定义在 `tailwind.config.js`。
-4. **性能**：3D 地形 + K 线图同页时用 IntersectionObserver 懒挂载，避免首屏两个大 Canvas 同时初始化。
 
 ---
 
