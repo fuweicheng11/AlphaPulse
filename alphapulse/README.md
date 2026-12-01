@@ -1,8 +1,8 @@
-﻿# 🚀 AlphaPulse 前端
+﻿#  AlphaPulse 前端
 
 > 股票 AI 趋势预测分析平台 — 高端金融终端风格
 
-## ⚡ 快速启动
+##  快速启动
 
 ```powershell
 # 1. 安装依赖（首次）
@@ -15,7 +15,7 @@ npm run dev          # → http://localhost:5173
 npm run build
 ```
 
-## 🛠️ 技术栈
+##  技术栈
 
 | 类别 | 技术 |
 |------|------|
@@ -28,7 +28,7 @@ npm run build
 | 图标 | Remix Icon 4.5 · Font Awesome 6 |
 | 后端 | FastAPI (localhost:8000) |
 
-## 📐 页面结构（单页滚动）
+## 页面结构（单页滚动）
 
 ```
 ┌─────────────────────────────┐
@@ -48,7 +48,7 @@ npm run build
 └─────────────────────────────┘
 ```
 
-## 📁 目录结构
+##  目录结构
 
 ```
 alphapulse/
@@ -79,7 +79,7 @@ alphapulse/
     └── router/             # 路由配置
 ```
 
-## 🔗 API 代理
+## API 代理
 
 Vite 自动将 `/api/*` 请求代理到 `http://localhost:8000`。启动后端即可对接：
 
